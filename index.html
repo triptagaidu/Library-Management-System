@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Main Login Page -->
+  <div class="container active" id="mainPage">
+    <h1 class="title">📚 Library Login</h1>
+    <select id="roleSelect">
+      <option value="student">Student</option>
+      <option value="admin">Admin</option>
+    </select>
+    <input type="text" id="loginUsername" placeholder="Username / Admin ID" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button class="action-btn" onclick="loginUser()">🔓 Login</button>
+    <div class="link">New Student? <a href="#" onclick="showSignup()">Sign Up</a></div>
+  </div>
+
+  <!-- Signup Page -->
+  <div class="container" id="signupPage">
+    <h1 class="title">📝 Student Sign Up</h1>
+    <input type="text" id="signupUsername" placeholder="Choose Username" />
+    <input type="text" id="signupDetails" placeholder="Full Name / Details" />
+    <input type="password" id="signupPassword" placeholder="Create Password" />
+    <button class="action-btn" onclick="signupUser()">✅ Sign Up</button>
+    <div class="link">Already have an account? <a href="#" onclick="showLogin()">Login</a></div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="container" id="adminDashboard">
+    <h2>🧑‍💼 Admin Dashboard</h2>
+    <button class="action-btn" onclick="navigateTo('addBookPage')"><i class="fas fa-book"></i> Add Book</button>
+    <button class="action-btn" onclick="navigateTo('issueBookPage')"><i class="fas fa-calendar-alt"></i> Issue Book</button>
+    <button class="action-btn" onclick="navigateTo('assignFinePage')"><i class="fas fa-money-bill"></i> Assign Fine</button>
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- Add Book Page -->
+  <div class="container" id="addBookPage">
+    <h2>📖 Add a Book</h2>
+    <input type="text" id="bookTitle" placeholder="Book Title" />
+    <input type="text" id="bookAuthor" placeholder="Author" />
+    <input type="text" id="bookGenre" placeholder="Genre" />
+    <input type="text" id="bookSearch" placeholder="Search existing books..." />
+    <button class="action-btn" onclick="addBook()">➕ Add Book</button>
+    <div class="book-list" id="bookList"></div>
+    <button class="logout-btn" onclick="backToAdmin()">🔙 Back</button>
+  </div>
+
+  <!-- Issue Book Page -->
+  <div class="container" id="issueBookPage">
+    <h2>📤 Issue a Book</h2>
+    <input type="text" id="issueUsername" placeholder="Student Username" />
+    <input type="text" id="issueBookTitle" placeholder="Book Title" />
+    <input type="date" id="returnDate" placeholder="Return Date" />
+    <button class="action-btn" onclick="issueBook()">📦 Issue</button>
+    <button class="logout-btn" onclick="backToAdmin()">🔙 Back</button>
+  </div>
+
+  <!-- Assign Fine Page -->
+  <div class="container" id="assignFinePage">
+    <h2>💵 Assign Fine</h2>
+    <input type="text" id="fineUsername" placeholder="Student Username" />
+    <input type="text" id="fineReason" placeholder="Reason (Late/Lost/Damaged)" />
+    <input type="number" id="fineAmount" placeholder="Fine Amount (₹)" />
+    <button class="action-btn" onclick="assignFine()">💰 Assign</button>
+    <button class="logout-btn" onclick="backToAdmin()">🔙 Back</button>
+  </div>
+
+  <!-- Student Dashboard -->
+  <div class="container" id="studentDashboard">
+    <h2>🎓 Student Dashboard</h2>
+    <button class="action-btn" onclick="navigateTo('availableBooksPage')"><i class="fas fa-book-open"></i> View Available Books</button>
+    <button class="action-btn" onclick="navigateTo('issuedBookPage')"><i class="fas fa-receipt"></i> View Issued Book</button>
+    <button class="action-btn" onclick="navigateTo('quizPage')"><i class="fas fa-question-circle"></i> Take Genre Quiz</button>
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- Available Books Page -->
+  <div class="container" id="availableBooksPage">
+    <h2>📚 Available Books</h2>
+    <input type="text" id="studentBookSearch" placeholder="Search books..." />
+    <div class="book-list" id="studentBookList"></div>
+    <button class="logout-btn" onclick="backToStudent()">🔙 Back</button>
+  </div>
+
+  <!-- Issued Book Page -->
+  <div class="container" id="issuedBookPage">
+    <h2>📦 Issued Book</h2>
+    <div class="book-list" id="issuedInfo">No book issued.</div>
+    <div class="book-list" id="fineInfo">No fines.</div>
+    <button class="logout-btn" onclick="backToStudent()">🔙 Back</button>
+  </div>
+
+  <!-- Genre Quiz Page -->
+  <div class="container" id="quizPage">
+    <h2>🧠 Genre Quiz</h2>
+    <div id="quizContainer"></div>
+    <div id="quizResult"></div>
+    <button class="logout-btn" onclick="backToStudent()">🔙 Back</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
